@@ -1,16 +1,9 @@
 name: CI
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
-
+on: push
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Repository checkout
         uses: actions/checkout@v4
@@ -29,7 +22,7 @@ jobs:
           tox run -e lint
 
   check:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         python-version:
@@ -54,7 +47,7 @@ jobs:
           tox run -e check
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         python-version:
@@ -79,7 +72,7 @@ jobs:
           tox run -e coverage
 
   integration-test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Repository checkout
         uses: actions/checkout@v4

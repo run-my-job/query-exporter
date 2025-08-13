@@ -1,19 +1,13 @@
 name: Docker image
 
-on:
-  push:
-    branches:
-      - "**"
-    tags:
-      - "[0-9]+.[0-9]+.[0-9]+"
-
+on: push
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
   build:
-    runs-on: ${{ matrix.platform == 'linux/arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
       packages: write
@@ -81,7 +75,7 @@ jobs:
           retention-days: 1
 
   merge:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     needs:
       - build
     steps:
